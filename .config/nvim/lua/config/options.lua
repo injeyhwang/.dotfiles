@@ -83,7 +83,7 @@ vim.opt.cursorline = true
 vim.opt.termguicolors = true
 
 -- Show vertical ruler and soft wrap
-vim.opt.colorcolumn = "100"
+vim.opt.colorcolumn = "80"
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = true
