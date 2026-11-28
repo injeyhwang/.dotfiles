@@ -12,5 +12,9 @@
     "session.half.page.down": "ctrl+d",
 
     "prompt.clear": "super+backspace"
+  },
+  "animations": true,
+  "session": {
+    "sidebar": "hide"
   }
 }
