@@ -28,12 +28,9 @@ font-size = 14
 # Terminal theme
 theme = dark:TokyoNight,light:TokyoNight Day
 
-# Blank title
-title = " "
-
 # Window configs
-window-width = 100
-window-height = 40
+window-width = 80
+window-height = 24
 
 # Enable zsh shell integration
 shell-integration = zsh
@@ -45,6 +42,9 @@ shell-integration-features = no-cursor
 
 # Treat Option key as Alt on macOS
 macos-option-as-alt = true
+
+# Integrate tab bar into the titlebar
+macos-titlebar-style = tabs
 
 # Hide proxy icon in the macOS titlebar
 macos-titlebar-proxy-icon = hidden
