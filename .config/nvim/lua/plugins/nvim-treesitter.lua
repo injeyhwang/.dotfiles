@@ -52,7 +52,7 @@ return {
         "python",
         "query",
         "regex",
-        "swift",
+        "rust",
         "toml",
         "vim",
         "vimdoc",

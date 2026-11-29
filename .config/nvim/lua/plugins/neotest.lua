@@ -1,16 +1,12 @@
 -- [[ Testing ]]
 
--- Run Python and Swift package tests through a shared test interface
+-- Run Python tests through a shared test interface
 return {
   "nvim-neotest/neotest",
   dependencies = {
     "nvim-neotest/nvim-nio",
     "nvim-lua/plenary.nvim",
     "nvim-neotest/neotest-python",
-    {
-      "mmllr/neotest-swift-testing",
-      url = "https://codeberg.org/mmllr/neotest-swift-testing.git",
-    },
   },
   keys = {
     {
@@ -81,7 +77,6 @@ return {
   config = function(_, opts)
     opts.adapters = {
       require("neotest-python"),
-      require("neotest-swift-testing"),
     }
     require("neotest").setup(opts)
   end,

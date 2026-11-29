@@ -43,8 +43,8 @@ return {
       jsonc = { "prettier" },
       lua = { "stylua" },
       python = { "ruff_format" },
+      rust = { "rustfmt" },
       sh = { "shfmt" },
-      swift = { "swiftformat" },
     },
 
     -- Format on save unless disabled globally or for the current buffer

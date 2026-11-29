@@ -16,10 +16,10 @@ brew install stow
 Install Neovim and the tools that are intentionally managed outside Mason:
 
 ```bash
-brew install neovim tree-sitter swiftformat swiftlint
+brew install neovim tree-sitter
 ```
 
-The Swift configuration also requires Xcode for `sourcekit-lsp`. Mason installs LuaLS, Prettier, Pyright, Ruff, StyLua, and shfmt when Neovim starts.
+Mason installs LuaLS, Pyright, Ruff, rust-analyzer, StyLua, and shfmt. The Rust toolchain provides `rustfmt` for formatting and Clippy for diagnostics on save.
 
 ## Configurations
 
