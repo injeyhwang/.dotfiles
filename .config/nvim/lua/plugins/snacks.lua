@@ -242,6 +242,7 @@ return {
     },
     explorer = { enabled = true },
     input = { enabled = true },
+    indent = { enabled = true },
 
     -- Keep Flash jumps scoped to picker result rows
     picker = {
@@ -275,8 +276,5 @@ return {
         end,
       },
     },
-
-    -- disable snacks indent when indent-blankline is enabled
-    indent = { enabled = false },
   },
 }
