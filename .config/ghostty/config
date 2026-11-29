@@ -23,14 +23,14 @@ mouse-hide-while-typing = true
 
 # Font configs
 font-family = JetBrains Mono
-font-size = 14
+font-size = 15
 
 # Terminal theme
 theme = dark:TokyoNight,light:TokyoNight Day
 
 # Window configs
-window-width = 80
-window-height = 24
+window-width = 85
+window-height = 40
 
 # Enable zsh shell integration
 shell-integration = zsh
