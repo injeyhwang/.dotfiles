@@ -190,12 +190,11 @@ return {
     },
   },
   opts = {
+    bigfile = { enabled = true },
     dashboard = { enabled = true },
     explorer = { enabled = true },
-    input = { enabled = true },
     indent = { enabled = true },
-
-    -- Keep Flash jumps scoped to picker result rows
+    input = { enabled = true },
     picker = {
       enabled = true,
       win = {
@@ -227,5 +226,7 @@ return {
         end,
       },
     },
+    statuscolumn = { enabled = true },
+    words = { enabled = true },
   },
 }
