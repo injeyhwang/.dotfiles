@@ -46,7 +46,4 @@ return {
       map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<cr>", "Select Hunk")
     end,
   },
-  config = function(_, opts)
-    require("gitsigns").setup(opts)
-  end,
 }
