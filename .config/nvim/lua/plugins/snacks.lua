@@ -197,6 +197,19 @@ return {
     input = { enabled = true },
     picker = {
       enabled = true,
+      sources = {
+        files = {
+          config = function(opts)
+            local config_dir = vim.fn.stdpath("config")
+            if opts.cwd == config_dir then
+              local init = vim.uv.fs_realpath(config_dir .. "/init.lua")
+              if init then
+                opts.cwd = vim.fs.dirname(init)
+              end
+            end
+          end,
+        },
+      },
       win = {
         input = {
           keys = {
