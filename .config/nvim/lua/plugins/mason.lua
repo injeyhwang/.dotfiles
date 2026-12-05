@@ -10,9 +10,6 @@ return {
     keys = {
       { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" },
     },
-    opts = {
-      ensure_installed = { "shfmt", "stylua" },
-    },
     config = function(_, opts)
       local ensure_installed = opts.ensure_installed or {}
       opts = vim.deepcopy(opts)

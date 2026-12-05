@@ -5,7 +5,14 @@ return {
   "stevearc/conform.nvim",
   event = "BufWritePre",
   cmd = "ConformInfo",
-  dependencies = { "mason-org/mason.nvim" },
+  dependencies = {
+    {
+      "mason-org/mason.nvim",
+      opts = {
+        ensure_installed = { "prettier", "shfmt", "stylua", "swiftformat" },
+      },
+    },
+  },
   keys = {
     {
       "<leader>cf",
@@ -45,6 +52,7 @@ return {
       python = { "ruff_format" },
       rust = { "rustfmt" },
       sh = { "shfmt" },
+      swift = { "swiftformat" },
     },
 
     -- Format on save unless disabled globally or for the current buffer

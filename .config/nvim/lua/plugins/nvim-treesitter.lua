@@ -53,6 +53,7 @@ return {
         "query",
         "regex",
         "rust",
+        "swift",
         "toml",
         "vim",
         "vimdoc",

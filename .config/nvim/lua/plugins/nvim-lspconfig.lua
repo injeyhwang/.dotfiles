@@ -94,7 +94,7 @@ end
 -- Configure diagnostics and language servers for supported filetypes
 return {
   "neovim/nvim-lspconfig",
-  ft = { "lua", "python", "rust" },
+  ft = { "lua", "python", "rust", "swift" },
   dependencies = {
     "mason-org/mason.nvim",
     "mason-org/mason-lspconfig.nvim",
@@ -172,6 +172,10 @@ return {
             check = { command = "clippy" },
           },
         },
+      },
+      sourcekit = {
+        mason = false,
+        filetypes = { "swift" },
       },
     },
 
