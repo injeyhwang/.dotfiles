@@ -22,6 +22,7 @@ require("lazy").setup({
     -- import your plugins
     { import = "plugins" },
   },
+  rocks = { enabled = false },
   -- Configure any other settings here. See the documentation for more details.
   install = {
     colorscheme = { vim.o.background == "light" and "tokyonight-day" or "tokyonight-night" },
