@@ -182,7 +182,7 @@ return {
 
     -- Browse changed files in the current repository
     {
-      "<leader>gs",
+      "<leader>gg",
       function()
         Snacks.picker.git_status({ cwd = project_root() })
       end,
@@ -215,7 +215,8 @@ return {
               mode = "search",
               exclude = {
                 function(window)
-                  return vim.bo[vim.api.nvim_win_get_buf(window)].filetype ~= "snacks_picker_list"
+                  return vim.bo[vim.api.nvim_win_get_buf(window)].filetype
+                    ~= "snacks_picker_list"
                 end,
               },
             },
