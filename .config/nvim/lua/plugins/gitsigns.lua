@@ -34,13 +34,18 @@ return {
       end, "First Hunk")
 
       -- Stage, reset, inspect, and select hunks
-      map({ "n", "x" }, "<leader>ghs", ":Gitsigns stage_hunk<cr>", "Stage/Unstage Hunk")
-      map({ "n", "x" }, "<leader>ghr", ":Gitsigns reset_hunk<cr>", "Reset Hunk")
-      map("n", "<leader>ghS", gitsigns.stage_buffer, "Stage Buffer")
-      map("n", "<leader>ghu", gitsigns.reset_buffer_index, "Unstage Buffer")
-      map("n", "<leader>ghR", gitsigns.reset_buffer, "Reset Buffer")
-      map("n", "<leader>ghp", gitsigns.preview_hunk_inline, "Preview Hunk")
-      map("n", "<leader>ghb", function()
+      map(
+        { "n", "x" },
+        "<leader>gs",
+        ":Gitsigns stage_hunk<cr>",
+        "Stage/Unstage Hunk"
+      )
+      map({ "n", "x" }, "<leader>gr", ":Gitsigns reset_hunk<cr>", "Reset Hunk")
+      map("n", "<leader>gS", gitsigns.stage_buffer, "Stage Buffer")
+      map("n", "<leader>gu", gitsigns.reset_buffer_index, "Unstage Buffer")
+      map("n", "<leader>gR", gitsigns.reset_buffer, "Reset Buffer")
+      map("n", "<leader>gp", gitsigns.preview_hunk_inline, "Preview Hunk")
+      map("n", "<leader>gb", function()
         gitsigns.blame_line({ full = true })
       end, "Blame Line")
       map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<cr>", "Select Hunk")
