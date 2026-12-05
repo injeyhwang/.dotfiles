@@ -1,5 +1,6 @@
 -- [[ Linting ]]
 
+-- Supplement LSP diagnostics with standalone linters
 return {
   "mfussenegger/nvim-lint",
   dependencies = {
