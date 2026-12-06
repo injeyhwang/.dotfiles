@@ -94,7 +94,16 @@ end
 -- Configure diagnostics and language servers for supported filetypes
 return {
   "neovim/nvim-lspconfig",
-  ft = { "lua", "python", "rust", "swift" },
+  ft = {
+    "javascript",
+    "javascriptreact",
+    "lua",
+    "python",
+    "rust",
+    "swift",
+    "typescript",
+    "typescriptreact",
+  },
   dependencies = {
     "mason-org/mason.nvim",
     "mason-org/mason-lspconfig.nvim",
@@ -176,6 +185,11 @@ return {
       sourcekit = {
         mason = false,
         filetypes = { "swift" },
+      },
+      vtsls = {
+        settings = {
+          vtsls = { autoUseWorkspaceTsdk = true },
+        },
       },
     },
 

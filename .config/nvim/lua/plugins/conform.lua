@@ -46,6 +46,8 @@ return {
       timeout_ms = 3000,
     },
     formatters_by_ft = {
+      javascript = { "prettier" },
+      javascriptreact = { "prettier" },
       json = { "prettier" },
       jsonc = { "prettier" },
       lua = { "stylua" },
@@ -53,6 +55,8 @@ return {
       rust = { "rustfmt" },
       sh = { "shfmt" },
       swift = { "swiftformat" },
+      typescript = { "prettier" },
+      typescriptreact = { "prettier" },
     },
 
     -- Format on save unless disabled globally or for the current buffer
