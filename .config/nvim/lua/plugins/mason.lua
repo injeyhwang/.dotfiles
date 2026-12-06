@@ -10,6 +10,15 @@ return {
     keys = {
       { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" },
     },
+    opts = {
+      ui = {
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗",
+        },
+      },
+    },
     config = function(_, opts)
       local ensure_installed = opts.ensure_installed or {}
       opts = vim.deepcopy(opts)
