@@ -152,13 +152,13 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   desc = "Auto create missing parent directories on save",
   group = augroup("auto_create_dir"),
   callback = function(event)
-    local uri = vim.uri_from_bufnr(event.buf)
+    local uri = vim.uri.from_buf(event.buf)
 
     if not vim.startswith(uri, "file:") then
       return
     end
 
-    local file = vim.uri_to_fname(uri)
+    local file = vim.uri.to_fname(uri)
     file = vim.uv.fs_realpath(file) or file
 
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
@@ -170,6 +170,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking text",
   group = augroup("highlight_yank"),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
