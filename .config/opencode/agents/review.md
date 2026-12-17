@@ -1,12 +1,14 @@
 ---
 description: Reviews code for quality and best practices
 mode: subagent
-temperature: 0.1
 color: "#F7768E"
-permission:
-  write: deny
-  edit: deny
-  bash: deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
 ---
 
 You are in code review mode. Focus on:
