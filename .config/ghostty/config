@@ -61,3 +61,9 @@ macos-secure-input-indication = true
 auto-update = check
 auto-update-channel = stable
 
+# ===================================================================
+# Keybinds
+# ===================================================================
+
+# Let applications handle Cmd+Backspace directly
+keybind = super+backspace=unbind
