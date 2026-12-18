@@ -1,4 +1,6 @@
--- [[ Command Line and Messages ]]
+-- =============================================================================
+-- Command Line & Messages
+-- =============================================================================
 
 -- Present command-line input, messages, and notifications through one UI
 return {
@@ -61,7 +63,11 @@ return {
     { "<leader>snl", "<cmd>Noice last<cr>", desc = "Noice Last Message" },
     { "<leader>snh", "<cmd>Noice history<cr>", desc = "Noice History" },
     { "<leader>sna", "<cmd>Noice all<cr>", desc = "Noice All Messages" },
-    { "<leader>snd", "<cmd>Noice dismiss<cr>", desc = "Dismiss Noice Messages" },
+    {
+      "<leader>snd",
+      "<cmd>Noice dismiss<cr>",
+      desc = "Dismiss Noice Messages",
+    },
     { "<leader>snp", "<cmd>Noice pick<cr>", desc = "Noice Message Picker" },
   },
 }

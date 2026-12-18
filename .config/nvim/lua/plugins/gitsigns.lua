@@ -1,4 +1,6 @@
--- [[ Git Signs ]]
+-- =============================================================================
+-- Git Signs
+-- =============================================================================
 
 -- Show Git changes in the sign column
 return {
@@ -8,7 +10,12 @@ return {
     on_attach = function(buffer)
       local gitsigns = require("gitsigns")
       local function map(mode, lhs, rhs, desc)
-        vim.keymap.set(mode, lhs, rhs, { buf = buffer, desc = desc, silent = true })
+        vim.keymap.set(
+          mode,
+          lhs,
+          rhs,
+          { buf = buffer, desc = desc, silent = true }
+        )
       end
 
       -- Navigate hunks while preserving native diff motions
@@ -34,7 +41,12 @@ return {
       end, "First Hunk")
 
       -- Stage, reset, inspect, and select hunks
-      map({ "n", "x" }, "<leader>gs", ":Gitsigns stage_hunk<cr>", "Stage/Unstage Hunk")
+      map(
+        { "n", "x" },
+        "<leader>gs",
+        ":Gitsigns stage_hunk<cr>",
+        "Stage/Unstage Hunk"
+      )
       map({ "n", "x" }, "<leader>gr", ":Gitsigns reset_hunk<cr>", "Reset Hunk")
       map("n", "<leader>gS", gitsigns.stage_buffer, "Stage Buffer")
       map("n", "<leader>gu", gitsigns.reset_buffer_index, "Unstage Buffer")

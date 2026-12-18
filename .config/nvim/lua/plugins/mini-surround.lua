@@ -1,4 +1,6 @@
--- [[ Surround Editing ]]
+-- =============================================================================
+-- Surround Editing
+-- =============================================================================
 
 -- Edit surrounding pairs with the gs prefix to coexist with Flash
 return {

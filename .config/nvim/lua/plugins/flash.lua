@@ -1,4 +1,6 @@
--- [[ Enhanced Motion ]]
+-- =============================================================================
+-- Enhanced Motion
+-- =============================================================================
 
 -- Navigate with labeled jumps and Tree-sitter-aware selections
 return {

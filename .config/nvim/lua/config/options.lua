@@ -1,13 +1,17 @@
--- [[ Global Variables ]]
+-- =============================================================================
+-- Global Variables
+-- =============================================================================
 
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+-- Set both leaders before registering mappings.
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
--- [[ Editor Options ]]
+-- =============================================================================
+-- Editor Options
+-- =============================================================================
 
 -- Hide the command line until needed
 vim.opt.cmdheight = 0
@@ -30,18 +34,17 @@ vim.opt.laststatus = 3
 -- Enable auto-write for certain commands and buffer switches
 vim.opt.autowrite = true
 
--- Only set clipboard if not in ssh, to make sure the OSC 52
--- integration works automatically.
+-- Use the system clipboard locally and leave unnamed registers alone over SSH.
 vim.opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
 
--- Disable swap files and use persistent undo instead (no more `.swp` when nvim or computer dies)
+-- Disable swap files. Persistent undo only covers changes saved to disk.
 vim.opt.swapfile = false
 
--- Save undo history for persistent undo history
+-- Keep undo history across sessions.
 vim.opt.undofile = true
 vim.opt.undolevels = 10000
 
--- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+-- Ignore case unless the pattern contains uppercase letters or \C.
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
@@ -93,13 +96,17 @@ vim.opt.splitbelow = true
 vim.opt.splitright = true
 
 -- Keep sessions focused on file buffers instead of transient editor layouts
-vim.opt.sessionoptions:remove({ "blank", "help", "tabpages", "terminal", "winsize" })
+vim.opt.sessionoptions:remove({
+  "blank",
+  "help",
+  "tabpages",
+  "terminal",
+  "winsize",
+})
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 4
 vim.opt.sidescrolloff = 8
 
--- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
--- instead raise a dialog asking if you wish to save the current file(s)
--- See `:help 'confirm'`
+-- Prompt to save when unsaved changes would otherwise block a command.
 vim.opt.confirm = true

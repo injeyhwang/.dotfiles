@@ -1,4 +1,6 @@
--- [[ Icons ]]
+-- =============================================================================
+-- Icons
+-- =============================================================================
 
 -- Provide icons directly and emulate nvim-web-devicons for older integrations
 return {

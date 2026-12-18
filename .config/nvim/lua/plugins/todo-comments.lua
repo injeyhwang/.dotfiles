@@ -1,4 +1,6 @@
--- [[ Todo Comments ]]
+-- =============================================================================
+-- Todo Comments
+-- =============================================================================
 
 -- Search from the current Git root, falling back to the working directory
 local function project_root()

@@ -1,4 +1,6 @@
--- [[ Snacks ]]
+-- =============================================================================
+-- Snacks
+-- =============================================================================
 
 -- Search from the current Git root, falling back to the working directory
 local function project_root()
@@ -228,7 +230,8 @@ return {
               mode = "search",
               exclude = {
                 function(window)
-                  return vim.bo[vim.api.nvim_win_get_buf(window)].filetype ~= "snacks_picker_list"
+                  return vim.bo[vim.api.nvim_win_get_buf(window)].filetype
+                    ~= "snacks_picker_list"
                 end,
               },
             },

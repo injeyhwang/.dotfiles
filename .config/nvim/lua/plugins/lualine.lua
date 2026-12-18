@@ -1,4 +1,6 @@
--- [[ Statusline ]]
+-- =============================================================================
+-- Statusline
+-- =============================================================================
 
 -- Display editor state, Git context, diagnostics, and file details
 return {
@@ -17,7 +19,7 @@ return {
 
   -- Build a minimal statusline around the active colorscheme
   opts = function()
-    -- select tokyonight theme day or night
+    -- Match the active Tokyo Night variant.
     local function theme_colors()
       return require("tokyonight.colors").setup({
         style = vim.o.background == "light" and "day" or "night",
@@ -96,7 +98,7 @@ return {
         end,
       },
 
-      -- Show Git, diagnostics, and filename on the left with file details on the right
+      -- Show Git and diagnostics on the left, file details on the right.
       sections = {
         lualine_a = {
           {
@@ -132,7 +134,12 @@ return {
           {
             "diagnostics",
             sources = { "nvim_diagnostic" },
-            symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " },
+            symbols = {
+              error = " ",
+              warn = " ",
+              info = " ",
+              hint = "󰌵 ",
+            },
           },
         },
         lualine_x = {
@@ -153,7 +160,7 @@ return {
         lualine_z = {},
       },
       inactive_sections = {
-        -- these are to remove the defaults
+        -- Clear the default components in inactive windows.
         lualine_a = {},
         lualine_b = {},
         lualine_c = {},

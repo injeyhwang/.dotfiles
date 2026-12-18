@@ -1,4 +1,6 @@
--- [[ Tree-sitter ]]
+-- =============================================================================
+-- Tree-sitter
+-- =============================================================================
 
 local foldexpr = "v:lua.vim.treesitter.foldexpr()"
 local indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -27,7 +29,10 @@ end
 local function feature_enabled(feature, lang, query)
   feature = feature or {}
   return feature.enable ~= false
-    and not (type(feature.disable) == "table" and vim.tbl_contains(feature.disable, lang))
+    and not (type(feature.disable) == "table" and vim.tbl_contains(
+      feature.disable,
+      lang
+    ))
     and has_query(lang, query)
 end
 
@@ -79,7 +84,10 @@ return {
 
       -- Attach highlighting and indentation only when the parser supports them
       local function attach(buffer)
-        if not vim.api.nvim_buf_is_valid(buffer) or not vim.api.nvim_buf_is_loaded(buffer) then
+        if
+          not vim.api.nvim_buf_is_valid(buffer)
+          or not vim.api.nvim_buf_is_loaded(buffer)
+        then
           return
         end
 
@@ -156,7 +164,10 @@ return {
 
       -- Refresh highlighting and indentation when a filetype is assigned
       vim.api.nvim_create_autocmd("FileType", {
-        group = vim.api.nvim_create_augroup("config_treesitter", { clear = true }),
+        group = vim.api.nvim_create_augroup(
+          "config_treesitter",
+          { clear = true }
+        ),
         callback = function(event)
           attach(event.buf)
         end,
@@ -164,7 +175,10 @@ return {
 
       -- Refresh folds when a supported buffer enters a window
       vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
-        group = vim.api.nvim_create_augroup("config_treesitter_folds", { clear = true }),
+        group = vim.api.nvim_create_augroup(
+          "config_treesitter_folds",
+          { clear = true }
+        ),
         callback = function(event)
           configure_folds(event.buf, vim.api.nvim_get_current_win())
         end,
@@ -172,27 +186,32 @@ return {
 
       attach_open_buffers()
 
-      -- Install missing parsers and reattach features when installation finishes
+      -- Reattach features once missing parsers finish installing.
       local installed = treesitter.get_installed("parsers")
       local missing = vim.tbl_filter(function(lang)
         return not vim.tbl_contains(installed, lang)
       end, opts.ensure_installed)
 
       if #missing > 0 then
-        treesitter.install(missing, { summary = true }):await(function(err, success)
-          vim.schedule(function()
-            if err or not success then
-              vim.notify(
-                "Tree-sitter parser installation failed: "
-                  .. tostring(err or "one or more parsers failed"),
-                vim.log.levels.ERROR
-              )
-            else
-              attach_open_buffers()
-              vim.api.nvim_exec_autocmds("User", { pattern = "ConfigTreesitterInstalled" })
-            end
+        treesitter
+          .install(missing, { summary = true })
+          :await(function(err, success)
+            vim.schedule(function()
+              if err or not success then
+                vim.notify(
+                  "Tree-sitter parser installation failed: "
+                    .. tostring(err or "one or more parsers failed"),
+                  vim.log.levels.ERROR
+                )
+              else
+                attach_open_buffers()
+                vim.api.nvim_exec_autocmds(
+                  "User",
+                  { pattern = "ConfigTreesitterInstalled" }
+                )
+              end
+            end)
           end)
-        end)
       end
     end,
   },
@@ -213,15 +232,27 @@ return {
           query = "@function.outer",
           desc = "Next Function Start",
         },
-        ["]c"] = { method = "goto_next_start", query = "@class.outer", desc = "Next Class Start" },
+        ["]c"] = {
+          method = "goto_next_start",
+          query = "@class.outer",
+          desc = "Next Class Start",
+        },
         ["]a"] = {
           method = "goto_next_start",
           query = "@parameter.inner",
           desc = "Next Parameter Start",
         },
 
-        ["]F"] = { method = "goto_next_end", query = "@function.outer", desc = "Next Function End" },
-        ["]C"] = { method = "goto_next_end", query = "@class.outer", desc = "Next Class End" },
+        ["]F"] = {
+          method = "goto_next_end",
+          query = "@function.outer",
+          desc = "Next Function End",
+        },
+        ["]C"] = {
+          method = "goto_next_end",
+          query = "@class.outer",
+          desc = "Next Class End",
+        },
         ["]A"] = {
           method = "goto_next_end",
           query = "@parameter.inner",
@@ -266,7 +297,8 @@ return {
 
       -- Remove mappings left by an earlier textobject attachment
       local function detach(buffer)
-        for _, lhs in ipairs(vim.b[buffer].config_treesitter_textobjects or {}) do
+        local mappings = vim.b[buffer].config_treesitter_textobjects or {}
+        for _, lhs in ipairs(mappings) do
           pcall(vim.keymap.del, { "n", "x", "o" }, lhs, { buf = buffer })
         end
         vim.b[buffer].config_treesitter_textobjects = nil
@@ -274,7 +306,10 @@ return {
 
       -- Attach motions only when the buffer has textobject queries
       local function attach(buffer)
-        if not vim.api.nvim_buf_is_valid(buffer) or not vim.api.nvim_buf_is_loaded(buffer) then
+        if
+          not vim.api.nvim_buf_is_valid(buffer)
+          or not vim.api.nvim_buf_is_loaded(buffer)
+        then
           return
         end
 
@@ -294,7 +329,10 @@ return {
                 vim.cmd.normal({ vim.v.count1 .. lhs, bang = true })
                 return
               end
-              require("nvim-treesitter-textobjects.move")[key.method](key.query, "textobjects")
+              require("nvim-treesitter-textobjects.move")[key.method](
+                key.query,
+                "textobjects"
+              )
             end, { buf = buffer, desc = key.desc, silent = true })
             table.insert(attached, lhs)
           end
@@ -308,7 +346,10 @@ return {
         end
       end
 
-      local group = vim.api.nvim_create_augroup("config_treesitter_textobjects", { clear = true })
+      local group = vim.api.nvim_create_augroup(
+        "config_treesitter_textobjects",
+        { clear = true }
+      )
 
       -- Refresh textobject motions when a filetype is assigned
       vim.api.nvim_create_autocmd("FileType", {

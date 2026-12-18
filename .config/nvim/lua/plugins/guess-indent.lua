@@ -1,6 +1,8 @@
--- [[ Indentation Detection ]]
+-- =============================================================================
+-- Indentation Detection
+-- =============================================================================
 
--- Set buffer-local indentation from existing files when EditorConfig does not specify it
+-- Infer indentation from the file when EditorConfig leaves it unspecified.
 return {
   "NMAC427/guess-indent.nvim",
   opts = {},

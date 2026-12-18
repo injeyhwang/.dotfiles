@@ -1,4 +1,6 @@
--- [[ Diagnostics List ]]
+-- =============================================================================
+-- Diagnostics List
+-- =============================================================================
 
 -- Navigate Trouble when open and preserve native quickfix motions otherwise
 local function list_jump(direction)

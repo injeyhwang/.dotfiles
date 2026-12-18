@@ -1,4 +1,6 @@
--- [[ Tooling ]]
+-- =============================================================================
+-- Tooling
+-- =============================================================================
 
 return {
   -- Configure Mason and install requested tools
@@ -32,7 +34,10 @@ return {
         for _, name in ipairs(ensure_installed) do
           local ok, package = pcall(registry.get_package, name)
           if not ok then
-            vim.notify('Mason package "' .. name .. '" is unavailable', vim.log.levels.WARN)
+            vim.notify(
+              'Mason package "' .. name .. '" is unavailable',
+              vim.log.levels.WARN
+            )
           elseif
             not package:is_installed()
             and not package:is_installing()

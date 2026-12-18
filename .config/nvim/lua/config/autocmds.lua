@@ -1,4 +1,6 @@
--- [[ Basic Autocommands ]]
+-- =============================================================================
+-- Autocommands
+-- =============================================================================
 
 local function augroup(name)
   return vim.api.nvim_create_augroup("config_" .. name, { clear = true })
@@ -102,7 +104,11 @@ vim.api.nvim_create_autocmd("FileType", {
         if vim.api.nvim_buf_is_valid(event.buf) then
           pcall(vim.api.nvim_buf_delete, event.buf, { force = true })
         end
-      end, { buf = event.buf, silent = true, desc = "Close special buffer" })
+      end, {
+        buf = event.buf,
+        silent = true,
+        desc = "Close special buffer",
+      })
     end)
   end,
 })

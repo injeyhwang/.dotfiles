@@ -1,4 +1,6 @@
--- [[ Language Servers ]]
+-- =============================================================================
+-- Language Servers
+-- =============================================================================
 
 local diagnostic_icons = {
   [vim.diagnostic.severity.ERROR] = " ",
@@ -45,7 +47,13 @@ local function setup_keymaps(client, buffer)
     )
   end
 
-  map("n", "gd", picker.lsp_definitions, methods.textDocument_definition, "Goto Definition")
+  map(
+    "n",
+    "gd",
+    picker.lsp_definitions,
+    methods.textDocument_definition,
+    "Goto Definition"
+  )
   map(
     "n",
     "gr",
@@ -68,8 +76,20 @@ local function setup_keymaps(client, buffer)
     methods.textDocument_typeDefinition,
     "Goto Type Definition"
   )
-  map("n", "gD", picker.lsp_declarations, methods.textDocument_declaration, "Goto Declaration")
-  map("n", "<leader>ss", picker.lsp_symbols, methods.textDocument_documentSymbol, "LSP Symbols")
+  map(
+    "n",
+    "gD",
+    picker.lsp_declarations,
+    methods.textDocument_declaration,
+    "Goto Declaration"
+  )
+  map(
+    "n",
+    "<leader>ss",
+    picker.lsp_symbols,
+    methods.textDocument_documentSymbol,
+    "LSP Symbols"
+  )
   map(
     "n",
     "<leader>sS",
@@ -79,7 +99,13 @@ local function setup_keymaps(client, buffer)
   )
 
   map("n", "K", vim.lsp.buf.hover, methods.textDocument_hover, "Hover")
-  map("n", "gK", vim.lsp.buf.signature_help, methods.textDocument_signatureHelp, "Signature Help")
+  map(
+    "n",
+    "gK",
+    vim.lsp.buf.signature_help,
+    methods.textDocument_signatureHelp,
+    "Signature Help"
+  )
 
   map(
     { "n", "x" },
@@ -88,7 +114,13 @@ local function setup_keymaps(client, buffer)
     methods.textDocument_codeAction,
     "Code Action"
   )
-  map("n", "<leader>cr", vim.lsp.buf.rename, methods.textDocument_rename, "Rename")
+  map(
+    "n",
+    "<leader>cr",
+    vim.lsp.buf.rename,
+    methods.textDocument_rename,
+    "Rename"
+  )
 end
 
 -- Configure diagnostics and language servers for supported filetypes
@@ -114,10 +146,26 @@ return {
     { "<leader>cd", vim.diagnostic.open_float, desc = "Line Diagnostics" },
     { "]d", diagnostic_jump(1), desc = "Next Diagnostic" },
     { "[d", diagnostic_jump(-1), desc = "Previous Diagnostic" },
-    { "]e", diagnostic_jump(1, vim.diagnostic.severity.ERROR), desc = "Next Error" },
-    { "[e", diagnostic_jump(-1, vim.diagnostic.severity.ERROR), desc = "Previous Error" },
-    { "]w", diagnostic_jump(1, vim.diagnostic.severity.WARN), desc = "Next Warning" },
-    { "[w", diagnostic_jump(-1, vim.diagnostic.severity.WARN), desc = "Previous Warning" },
+    {
+      "]e",
+      diagnostic_jump(1, vim.diagnostic.severity.ERROR),
+      desc = "Next Error",
+    },
+    {
+      "[e",
+      diagnostic_jump(-1, vim.diagnostic.severity.ERROR),
+      desc = "Previous Error",
+    },
+    {
+      "]w",
+      diagnostic_jump(1, vim.diagnostic.severity.WARN),
+      desc = "Next Warning",
+    },
+    {
+      "[w",
+      diagnostic_jump(-1, vim.diagnostic.severity.WARN),
+      desc = "Previous Warning",
+    },
   },
   opts = {
     diagnostics = {
@@ -199,7 +247,8 @@ return {
   config = function(_, opts)
     -- Apply shared server defaults and Blink completion capabilities
     local defaults = vim.deepcopy(opts.servers["*"] or {})
-    defaults.capabilities = require("blink.cmp").get_lsp_capabilities(defaults.capabilities)
+    defaults.capabilities =
+      require("blink.cmp").get_lsp_capabilities(defaults.capabilities)
     vim.lsp.config("*", defaults)
 
     -- Enable inlay hints for supported, non-excluded buffers
@@ -223,7 +272,10 @@ return {
 
     -- Attach supported keymaps whenever an LSP client joins a buffer
     vim.api.nvim_create_autocmd("LspAttach", {
-      group = vim.api.nvim_create_augroup("config_lsp_attach", { clear = true }),
+      group = vim.api.nvim_create_augroup(
+        "config_lsp_attach",
+        { clear = true }
+      ),
       callback = function(event)
         local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
 
