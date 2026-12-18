@@ -51,16 +51,16 @@ git clone https://github.com/zdharma-continuum/zinit.git "${XDG_DATA_HOME:-$HOME
 
 ### 3. Symlink the dotfiles
 
-From `~/.dotfiles`, preview the changes first. `--no-folding` keeps directories under `~/.config` as real directories and symlinks individual files.
+From `~/.dotfiles`, preview the changes first. The repo's [`.stowrc`](.stowrc) sets `--no-folding` so Stow creates directories and symlinks individual files.
 
 ```bash
-stow --simulate --verbose --no-folding .
+stow -nv .
 ```
 
 If Stow reports conflicts, back up the existing files and move them out of the way. Once the preview looks good, apply the links:
 
 ```bash
-stow --no-folding .
+stow .
 ```
 
 ### 4. Install runtimes and build the bat theme cache
