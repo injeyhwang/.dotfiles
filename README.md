@@ -1,89 +1,90 @@
 # macOS dotfiles
 
-My macOS dotfile repo for easy-peasy-lemon-squeezy dotfiles setup. With Tokyo Night theme!
+My macOS dotfiles for an easy-peasy-lemon-squeezy setup with Tokyo Night!
+
+I use [Rex](https://www.superlogical.com/rex) as my terminal and multiplexer and keep Ghostty around as a fallback. Ghostty and bat follow macOS appearance, and Neovim switches between Tokyo Night and Tokyo Night Day when the terminal reports an appearance change.
 
 ## Requirements
 
-Ensure you have the following installed on your system.
-
-### Stow
-```bash
-brew install stow
-```
-
-### Neovim
-
-Install Neovim and the tools that are intentionally managed outside Mason:
+On macOS 15 or later, install [Homebrew](https://brew.sh/), then grab the tools I use:
 
 ```bash
-brew install neovim tree-sitter
+brew install bat eza fd fzf git mise neovim ripgrep starship stow tree-sitter-cli zoxide
+brew install anomalyco/tap/opencode-v2
+brew install --cask rex-app
 ```
 
-Mason installs LuaLS, Pyright, Ruff, rust-analyzer, StyLua, and shfmt. The Rust toolchain provides `rustfmt` for formatting and Clippy for diagnostics on save.
+Optional: install Ghostty and the font it uses.
+
+```bash
+brew install --cask ghostty font-jetbrains-mono
+```
 
 ## Configurations
 
-We will be creating symlinks for the following dotfile configurations:
-
-- bat       ➜ `~/.config/bat/config`
-- bat       ➜ `~/.config/bat/themes/tokyonight_night.tmTheme`
-- bat       ➜ `~/.config/bat/themes/tokyonight_day.tmTheme`
-- ghostty   ➜ `~/.config/ghostty/config`
-- mise      ➜ `~/.config/mise/config.toml`
-- neovim    ➜ `~/.config/nvim/init.lua`
-- opencode  ➜ `~/.config/opencode/cli.json`
-- starship  ➜ `~/.config/starship.toml`
-- tmux      ➜ `~/.config/tmux/.tmux.conf`
-- zsh       ➜ `~/.zshrc`
+| Tool | Files managed by Stow |
+| --- | --- |
+| bat | `~/.config/bat/config` and `~/.config/bat/themes/` |
+| Ghostty | `~/.config/ghostty/config` |
+| mise | `~/.config/mise/config.toml` |
+| Neovim | `~/.config/nvim/` |
+| OpenCode | `~/.config/opencode/` |
+| Starship | `~/.config/starship.toml` |
+| Zsh | `~/.zshrc` |
 
 ## The setup
 
-First checkout the dotfiles repo in your $HOME directory using git:
+### 1. Clone the repo
 
 ```bash
-git clone https://github.com/injeyhwang/.dotfiles.git
-cd .dotfiles
+git clone https://github.com/injeyhwang/.dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
 ```
 
-Ensure that the following directories exist so that `stow` doesn't symlink entire directories:
-- `~/.config/bat/themes`
-- `~/.config/ghostty`
-- `~/.config/mise`
-- `~/.config/nvim`
-- `~/.config/opencode`
-- `~/.config/tmux`
+### 2. Install Zinit
 
-Installing `mise`, `neovim`, `opencode` via `brew` should create the directories for you. Manually create the rest:
+Zsh loads [Zinit](https://github.com/zdharma-continuum/zinit) for autosuggestions, completions, syntax highlighting, and fzf-tab. Skip this step if it's already installed at this path.
 
 ```bash
-mkdir -p ~/.config/bat/themes ~/.config/ghostty ~/.config/tmux
+git clone https://github.com/zdharma-continuum/zinit.git "${XDG_DATA_HOME:-$HOME/.local/share}/zinit"
 ```
 
-### bat - a better cat with Tokyo Night!
-bat automatically selects `tokyonight_night` or `tokyonight_day` based on macOS appearance, including in pipelines and fzf previews. After installing the theme files, rebuild bat's binary cache and verify both themes are available:
+### 3. Symlink the dotfiles
+
+From `~/.dotfiles`, preview the changes first. `--no-folding` keeps directories under `~/.config` as real directories and symlinks individual files.
 
 ```bash
+stow --simulate --verbose --no-folding .
+```
+
+If Stow reports conflicts, back up the existing files and move them out of the way. Once the preview looks good, apply the links:
+
+```bash
+stow --no-folding .
+```
+
+### 4. Install runtimes and build the bat theme cache
+
+Open a new Zsh session to load `~/.zshrc`, then run:
+
+```bash
+mise install
 bat cache --build
-bat --list-themes
+bat --list-themes | grep tokyonight
 ```
 
-### tmux plugin manager
+mise installs the Node.js, Python, and Rust versions in [config.toml](.config/mise/config.toml). You should see both `tokyonight_night` and `tokyonight_day` in bat's theme list. Theme switching also works in pipelines and fzf previews.
 
-Before you load in `tmux.conf`, make sure to checkout `tpm` in `./config/tmux`:
+### 5. Start Neovim
 
 ```bash
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+nvim
 ```
 
-## Last step
+On first launch, lazy.nvim installs plugins and nvim-treesitter installs parsers. Mason installs the following tools as the relevant plugins load:
 
-Be sure you are in root directory of this repo `~/.dotfiles`.
+- **Language servers:** LuaLS, Pyright, Ruff, rust-analyzer, and vtsls
+- **Formatters:** Prettier, shfmt, StyLua, and SwiftFormat
+- **Linters:** ShellCheck and SwiftLint
 
-Use `stow` to create symlinks:
-
-```bash
-stow .
-```
-
-> [!NOTE]
-> If you already have existing config files in `~/.config` or `~/.zshrc`, stow will warn you about conflicts. You'll need to backup and remove the existing files first before running stow.
+The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
