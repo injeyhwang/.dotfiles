@@ -1,201 +1,166 @@
-# ╔═══════════════════════════════════════════════╗
-# ║                                               ║
-# ║     ███████╗███████╗██╗  ██╗██████╗  ██████╗  ║
-# ║     ╚══███╔╝██╔════╝██║  ██║██╔══██╗██╔════╝  ║
-# ║       ███╔╝ ███████╗███████║██████╔╝██║       ║
-# ║      ███╔╝  ╚════██║██╔══██║██╔══██╗██║       ║
-# ║  ██╗███████╗███████║██║  ██║██║  ██║╚██████╗  ║
-# ║  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝  ║
-# ║                                               ║
-# ╚═══════════════════════════════════════════════╝
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                            ║
+# ║                   ███████╗███████╗██╗  ██╗██████╗  ██████╗                 ║
+# ║                   ╚══███╔╝██╔════╝██║  ██║██╔══██╗██╔════╝                 ║
+# ║                     ███╔╝ ███████╗███████║██████╔╝██║                      ║
+# ║                    ███╔╝  ╚════██║██╔══██║██╔══██╗██║                      ║
+# ║                ██╗███████╗███████║██║  ██║██║  ██║╚██████╗                 ║
+# ║                ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝                 ║
+# ║                                                                            ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
 
-# =================================================
-# General Configs
-# =================================================
+# ==============================================================================
+# Environment & PATH
+# ==============================================================================
 
-# Keybindings
-bindkey "^p" history-search-backward
-bindkey "^n" history-search-forward
+# Keep command and completion paths unique as Homebrew and plugins add entries.
+typeset -U path PATH fpath FPATH
 
-# History
-HISTSIZE=5000
-HISTFILE="$HOME/.zsh_history"
-SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
-setopt auto_cd
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+fi
+path=("$HOME/.local/bin" $path)
 
-# Completion styling
-
-# Case-insensitive matching
-zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
-
-# Enable filename colorizing
-zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
-
-# Force zsh not to show completion menu, use fzf-tab instead
-zstyle ":completion:*" menu no
-
-# Preview directory's content with cd
-zstyle ":fzf-tab:complete:cd:*" fzf-preview 'eza -1a --color=always --icons=always $realpath'
-zstyle ":fzf-tab:complete:__zoxide_z:*" fzf-preview 'eza -1a --color=always --icons=always $realpath'
-
-# Smart preview - eza for directories, bat for files
-zstyle ':fzf-tab:complete:*' fzf-preview '
-if [[ -d $realpath ]]; then
-  eza -1a --color=always --icons=always $realpath
-elif [[ -f $realpath ]]; then
-  bat --color=always --line-range=:500 $realpath
-fi'
-
-# To make fzf-tab follow FZF_DEFAULT_OPTS.
-# NOTE: This may lead to unexpected behavior since some flags break this plugin. See Aloxaf/fz
-zstyle ":fzf-tab:*" use-fzf-default-opts yes
-
-# switch group using `<` and `>`
-zstyle ":fzf-tab:*" switch-group "<" ">"
-
-# =================================================
-# Env Variables
-# =================================================
-
-# Add Homebrew to system PATH + env variables
-[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
+  export EDITOR=vim
 else
-  export EDITOR='nvim'
+  export EDITOR=nvim
 fi
 
-# Add custom paths and dedupe entries on reload
-typeset -U path PATH
-path=("/opt/homebrew/opt/postgresql@16/bin" "$HOME/.local/bin" $path)
-export PATH
+# ==============================================================================
+# Shell Options & History
+# ==============================================================================
 
-# Inherit terminal's color palette, including live theme changes
-export FZF_DEFAULT_OPTS=" \
+setopt auto_cd
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=20000
+SAVEHIST=10000
+setopt share_history
+setopt hist_ignore_space
+setopt hist_ignore_all_dups
+setopt hist_save_no_dups
+setopt hist_find_no_dups
+
+# Search history by the prefix already typed.
+bindkey '^P' history-search-backward
+bindkey '^N' history-search-forward
+
+# ==============================================================================
+# Completion & fzf
+# ==============================================================================
+
+# Match lowercase input against both cases.
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+if [[ -n $LS_COLORS ]]; then
+  zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
+
+# Inherit the terminal palette, including live theme changes.
+export FZF_DEFAULT_OPTS="\
 --color=base16,bg:-1,fg:-1,query:-1,gutter:-1 \
 --color=bg+:bright-black,fg+:bright-white,selected-bg:black \
 --color=spinner:cyan,hl:blue,hl+:blue \
 --color=header:yellow,info:magenta,pointer:cyan \
 --color=marker:magenta,prompt:blue,border:bright-black,label:-1"
 
-# Use fd to generate input for fzf
-export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+if (( $+commands[fd] )); then
+  export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+fi
 
-# =================================================
-# Plugin Manager
-# =================================================
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' switch-group '<' '>'
+zstyle ':fzf-tab:complete:*' fzf-preview '
+  if [[ -d $realpath ]] && (( $+commands[eza] )); then
+    eza -1a --color=always --icons=always -- "$realpath"
+  elif [[ -f $realpath ]] && (( $+commands[bat] )); then
+    bat --color=always --line-range=:500 -- "$realpath"
+  fi'
 
-# Set the directory we want to store zinit and plugins
+# ==============================================================================
+# Zinit & Completion Plugins
+# ==============================================================================
+
 export ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit"
 
-# Source and load zinit only if present (no auto-install on startup)
-if [[ -r "${ZINIT_HOME}/zinit.zsh" ]]; then
-  source "${ZINIT_HOME}/zinit.zsh"
-
-  # =================================================
-  # Plugin Loading
-  # =================================================
-  zinit light zsh-users/zsh-autosuggestions
+# Add plugin completions to fpath before compinit scans it.
+if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
+  source "$ZINIT_HOME/zinit.zsh"
   zinit light zsh-users/zsh-completions
-  zinit light zsh-users/zsh-syntax-highlighting
-  zinit light Aloxaf/fzf-tab
 else
-  print -P "%F{yellow}[zsh]%f zinit not found at ${ZINIT_HOME}. Install manually:"
-  print "  mkdir -p \"${ZINIT_HOME:h}\""
-  print "  git clone https://github.com/zdharma-continuum/zinit.git \"${ZINIT_HOME}\""
+  print -P '%F{yellow}[zsh]%f Zinit is missing. Install it manually:'
+  print -r '  git clone https://github.com/zdharma-continuum/zinit.git' \
+    '"$ZINIT_HOME"'
 fi
 
-# Load completions
-autoload -U compinit && compinit
+autoload -Uz compinit && compinit
 
-# =================================================
-# Personal Aliases & Functions
-# =================================================
-
-# directory traversal
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-
-# Confirm before overwriting and verbose output
-alias cp="cp -iv"
-alias mv="mv -iv"
-alias rm="rm -iv"
-
-# Grep with color
-alias grep="grep --color=auto"
-alias fgrep="fgrep --color=auto"
-alias egrep="egrep --color=auto"
-
-# Dev aliases
-alias nv="nvim"
-alias oc="opencode"
-alias python="python3"
-alias pip="pip3"
-
-# Reload zsh config
-alias reload="source ~/.zshrc"
-
-# Use bat for cat!
-if command -v bat &> /dev/null; then
-  alias cat="bat"
+# Let fzf handle **<Tab> and fall back to fzf-tab for ordinary completion.
+if (( $+commands[fzf] )); then
+  if (( $+functions[zinit] )); then
+    zstyle ':completion:*' menu no
+    zinit light Aloxaf/fzf-tab
+  fi
+  eval "$(fzf --zsh)"
 fi
 
-# Use eza for ls!
-if command -v eza &> /dev/null; then
-  alias l="eza -1 --color=always --icons=always"
-  alias la="eza -1a --color=always --icons=always"
-  alias ls="eza --color=always --icons=always"
-  alias lsa="eza -a --color=always --icons=always"
-  alias ll="eza -l --color=always --icons=always --no-user --git-repos-no-status --time-style='long-iso'"
-  alias lla="eza -la --color=always --icons=always --no-user --git-repos-no-status --time-style='long-iso'"
-  alias lt="eza --tree --color=always --icons=always"
-  alias lta="eza -a --tree --color=always --icons=always"
+# ==============================================================================
+# Aliases & Functions
+# ==============================================================================
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Confirm before overwriting or deleting files.
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -iv'
+
+alias grep='grep --color=auto'
+alias fgrep='grep -F'
+alias egrep='grep -E'
+
+alias nv='nvim'
+alias oc='opencode'
+alias -s txt="$EDITOR"
+alias reload='exec zsh'
+
+(( $+commands[bat] )) && alias cat='bat'
+
+# Keep colors and icons out of pipelines.
+if (( $+commands[eza] )); then
+  alias ls='eza --color=auto --icons=auto'
+  alias ll='ls -l --no-user --git-repos-no-status --time-style=long-iso'
+  alias lt='ls --tree'
+  alias lta='lt -a'
 else
-  alias ls="ls -h --color=auto"
-  alias lsa="ls -ah --color=auto"
-  alias ll="ls -lh --color=auto"
-  alias lla="ls -lha --color=auto"
+  alias ls='ls -h --color=auto'
+  alias ll='ls -l'
 fi
+alias l='ls -1'
+alias la='l -a'
+alias lsa='ls -a'
+alias lla='ll -a'
 
-# Make dir then cd into it
+# Enter the exact directory we created, bypassing zoxide's fuzzy matching.
 md() {
-  mkdir -p "$1"
-  cd "$1"
+  mkdir -p -- "$1" && builtin cd -- "$1"
 }
 
-# =================================================
-# Suffix Aliases
-# =================================================
+# ==============================================================================
+# Shell Integrations
+# ==============================================================================
 
-# Open text files in nvim
-alias -s txt="nvim"
-
-# =================================================
-# Initialize Shell Integrations and Tools
-# =================================================
-
-# Source 1Password plugins
 [[ -r "$HOME/.config/op/plugins.sh" ]] && source "$HOME/.config/op/plugins.sh"
 
-# mise-en-place - universal dev environment
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
-
-# fzf shell integrations - better find navigation
-(( $+commands[fzf] )) && eval "$(fzf --zsh)"
-
-# zoxide integration - better cd
 (( $+commands[zoxide] )) && eval "$(zoxide init --cmd cd zsh)"
-
-# starship integration - better prompts
 (( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# Load widget wrappers after keybindings and keep syntax highlighting last.
+if (( $+functions[zinit] )); then
+  zinit light zsh-users/zsh-autosuggestions
+  zinit light zsh-users/zsh-syntax-highlighting
+fi
