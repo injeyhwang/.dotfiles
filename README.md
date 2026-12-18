@@ -14,10 +14,10 @@ brew install anomalyco/tap/opencode-v2
 brew install --cask rex-app
 ```
 
-Optional: install Ghostty and the font it uses.
+Optional: install Ghostty as a fallback. It includes JetBrains Mono.
 
 ```bash
-brew install --cask ghostty font-jetbrains-mono
+brew install --cask ghostty
 ```
 
 ## Configurations

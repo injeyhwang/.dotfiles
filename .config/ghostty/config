@@ -1,69 +1,68 @@
-# ╔═════════════════════════════════════════════════════════════════╗
-# ║                                                                 ║
-# ║   ██████╗ ██╗  ██╗ ██████╗ ███████╗████████╗████████╗██╗   ██╗  ║
-# ║  ██╔════╝ ██║  ██║██╔═══██╗██╔════╝╚══██╔══╝╚══██╔══╝╚██╗ ██╔╝  ║
-# ║  ██║  ███╗███████║██║   ██║███████╗   ██║      ██║    ╚████╔╝   ║
-# ║  ██║   ██║██╔══██║██║   ██║╚════██║   ██║      ██║     ╚██╔╝    ║
-# ║  ╚██████╔╝██║  ██║╚██████╔╝███████║   ██║      ██║      ██║     ║
-# ║   ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝      ╚═╝      ╚═╝     ║
-# ║                                                                 ║
-# ╚═════════════════════════════════════════════════════════════════╝
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                            ║
+# ║        ██████╗ ██╗  ██╗ ██████╗ ███████╗████████╗████████╗██╗   ██╗        ║
+# ║       ██╔════╝ ██║  ██║██╔═══██╗██╔════╝╚══██╔══╝╚══██╔══╝╚██╗ ██╔╝        ║
+# ║       ██║  ███╗███████║██║   ██║███████╗   ██║      ██║    ╚████╔╝         ║
+# ║       ██║   ██║██╔══██║██║   ██║╚════██║   ██║      ██║     ╚██╔╝          ║
+# ║       ╚██████╔╝██║  ██║╚██████╔╝███████║   ██║      ██║      ██║           ║
+# ║        ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝      ╚═╝      ╚═╝           ║
+# ║                                                                            ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
 
-# ===================================================================
-# General Configs
-# ===================================================================
+# ==============================================================================
+# Appearance
+# ==============================================================================
 
-# The syntax is "key = value". The whitespace around the equals
-# doesn't matter.
-
-# Cursor configs
 cursor-style = block
 cursor-style-blink = true
 mouse-hide-while-typing = true
 
-# Font configs
 font-family = JetBrains Mono
 font-size = 15
 
-# Terminal theme
+# Follow macOS appearance with Tokyo Night and Tokyo Night Day.
 theme = dark:TokyoNight,light:TokyoNight Day
 
-# Window configs
-window-width = 85
+# Leave room for Neovim's line numbers and signs beside 80 columns of text.
+window-width = 90
 window-height = 40
 
-# Enable zsh shell integration
+# ==============================================================================
+# Shell Integration
+# ==============================================================================
+
+# Keep the block cursor at the Zsh prompt.
 shell-integration = zsh
 shell-integration-features = no-cursor
 
-# ===================================================================
-# macOS Configs
-# ===================================================================
+# ==============================================================================
+# macOS
+# ==============================================================================
 
-# Treat Option key as Alt on macOS
+# Send Option as Alt for shortcuts such as fzf's Alt+C.
 macos-option-as-alt = true
 
-# Integrate tab bar into the titlebar
 macos-titlebar-style = tabs
-
-# Hide proxy icon in the macOS titlebar
 macos-titlebar-proxy-icon = hidden
 
-# Automatically enable "Secure Input" mode
+# Enable Secure Input at password prompts and show when it's active.
 macos-auto-secure-input = true
 macos-secure-input-indication = true
 
-# ===================================================================
-# Other Configs
-# ===================================================================
+# ==============================================================================
+# Updates
+# ==============================================================================
 
-# Auto-update mode. Check for updates in stable channel
+# Check for stable releases and ask before installing.
 auto-update = check
 auto-update-channel = stable
 
-# ===================================================================
-# Keybinds
-# ===================================================================
+# ==============================================================================
+# Keybindings
+# ==============================================================================
 
-# Let applications handle Cmd+Backspace directly
+# Copy terminal text without carrying formatting into other apps.
+keybind = super+c=copy_to_clipboard:plain
+
+# Let applications handle Cmd+Backspace directly.
 keybind = super+backspace=unbind
