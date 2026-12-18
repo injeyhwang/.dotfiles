@@ -6,8 +6,8 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("config_" .. name, { clear = true })
 end
 
--- Check if we need to reload the file when it changed outside of nvim
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+-- Check for external edits when returning to Neovim.
+vim.api.nvim_create_autocmd("FocusGained", {
   desc = "Check for externally changed files",
   group = augroup("checktime"),
   callback = function()

@@ -8,10 +8,6 @@ local function project_root()
   return Snacks.git.get_root() or Snacks.git.get_root(cwd) or cwd
 end
 
-local function root_terminal()
-  Snacks.terminal(nil, { cwd = project_root() })
-end
-
 -- Conform checks both switches before formatting on save.
 local function autoformat_toggle(scope, name)
   return Snacks.toggle({
@@ -80,30 +76,6 @@ return {
         Snacks.explorer({ cwd = project_root() })
       end,
       desc = "File Explorer",
-    },
-
-    -- Open a shell in the working directory or at the project root
-    {
-      "<leader>fT",
-      function()
-        Snacks.terminal()
-      end,
-      desc = "Terminal (cwd)",
-    },
-    {
-      "<leader>ft",
-      root_terminal,
-      desc = "Terminal (Project Root)",
-    },
-    {
-      "<C-/>",
-      root_terminal,
-      desc = "Terminal (Project Root)",
-    },
-    {
-      "<C-_>",
-      root_terminal,
-      desc = "which_key_ignore",
     },
 
     -- Find files
@@ -227,6 +199,10 @@ return {
     picker = {
       enabled = true,
       sources = {
+        -- Use Rex for shells instead of opening a terminal in Explorer.
+        explorer = {
+          win = { list = { keys = { ["<C-t>"] = false } } },
+        },
         -- Include dotfiles while keeping Git's ignore rules.
         grep = { hidden = true },
         grep_word = { hidden = true },

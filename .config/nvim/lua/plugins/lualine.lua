@@ -86,10 +86,6 @@ return {
               a = mode_a(colors.red),
               c = mode_c(),
             },
-            terminal = {
-              a = mode_a(colors.teal),
-              c = mode_c(),
-            },
             inactive = {
               a = { bg = colors.bg, fg = colors.fg_dark },
               c = { fg = colors.fg_dark, bg = colors.bg },
