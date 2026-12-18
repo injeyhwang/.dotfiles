@@ -30,6 +30,10 @@ map(
   { desc = "Up", expr = true, silent = true }
 )
 
+-- Keep the cursor centered after paging through a file.
+map("n", "<C-d>", "<C-d>zz", { desc = "Half Page Down" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Half Page Up" })
+
 -- Move to window using <ctrl> hjkl
 map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })

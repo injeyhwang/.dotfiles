@@ -12,11 +12,38 @@ local function root_terminal()
   Snacks.terminal(nil, { cwd = project_root() })
 end
 
+-- Conform checks both switches before formatting on save.
+local function autoformat_toggle(scope, name)
+  return Snacks.toggle({
+    name = name,
+    get = function()
+      return scope.autoformat ~= false
+    end,
+    set = function(enabled)
+      scope.autoformat = enabled
+    end,
+  })
+end
+
 -- Provide the startup dashboard and interactive pickers
 return {
   "folke/snacks.nvim",
   priority = 1000,
   lazy = false,
+  config = function(_, opts)
+    require("snacks").setup(opts)
+
+    autoformat_toggle(vim.g, "Autoformat (Global)"):map("<leader>uf")
+    autoformat_toggle(vim.b, "Autoformat (Buffer)"):map("<leader>uF")
+    Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
+    Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+    Snacks.toggle.line_number():map("<leader>ul")
+    Snacks.toggle
+      .option("relativenumber", { name = "Relative Numbers" })
+      :map("<leader>ur")
+    Snacks.toggle.diagnostics():map("<leader>ud")
+    Snacks.toggle.inlay_hints():map("<leader>uh")
+  end,
   keys = {
     -- Navigate files, buffers, and picker history
     {
@@ -200,7 +227,11 @@ return {
     picker = {
       enabled = true,
       sources = {
+        -- Include dotfiles while keeping Git's ignore rules.
+        grep = { hidden = true },
+        grep_word = { hidden = true },
         files = {
+          hidden = true,
           config = function(opts)
             local config_dir = vim.fn.stdpath("config")
             if opts.cwd == config_dir then
