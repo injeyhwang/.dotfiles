@@ -1,41 +1,69 @@
-# ╔════════════════════════════════════════════════════════════════╗
-# ║                                                                ║
-# ║  ███████╗████████╗ █████╗ ██████╗ ███████╗██╗  ██╗██╗██████╗   ║
-# ║  ██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║  ██║██║██╔══██╗  ║
-# ║  ███████╗   ██║   ███████║██████╔╝███████╗███████║██║██████╔╝  ║
-# ║  ╚════██║   ██║   ██╔══██║██╔══██╗╚════██║██╔══██║██║██╔═══╝   ║
-# ║  ███████║   ██║   ██║  ██║██║  ██║███████║██║  ██║██║██║       ║
-# ║  ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝╚═╝       ║
-# ║                                                                ║
-# ╚════════════════════════════════════════════════════════════════╝
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                            ║
+# ║        ███████╗████████╗ █████╗ ██████╗ ███████╗██╗  ██╗██╗██████╗         ║
+# ║        ██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║  ██║██║██╔══██╗        ║
+# ║        ███████╗   ██║   ███████║██████╔╝███████╗███████║██║██████╔╝        ║
+# ║        ╚════██║   ██║   ██╔══██║██╔══██╗╚════██║██╔══██║██║██╔═══╝         ║
+# ║        ███████║   ██║   ██║  ██║██║  ██║███████║██║  ██║██║██║             ║
+# ║        ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝╚═╝             ║
+# ║                                                                            ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
 
-# ==================================================================
-# General Configs
-# ==================================================================
+# ==============================================================================
+# Prompt Layout
+# ==============================================================================
 
-# Get editor completions based on the config schema
+# Use Starship's schema for editor completions.
 "$schema" = "https://starship.rs/config-schema.json"
 
-add_newline = true
 continuation_prompt = "[┈](bold yellow) "
 
-# ==================================================================
-# Starship modules
-# ==================================================================
+# ==============================================================================
+# Prompt Character & sudo
+# ==============================================================================
 
 [character]
-format = "$symbol "
 success_symbol = "[➜](bold green)"
 error_symbol = "[x](bold red)"
 vimcmd_symbol = "[v](bold green)"
 
+# Show a star while sudo credentials are cached.
 [sudo]
 format = "[$symbol]($style) "
 style = "bold bright-purple"
 symbol = "✶"
 disabled = false
 
-# Nerd Font Symbols Preset
+# ==============================================================================
+# Directory & Git
+# ==============================================================================
+
+# Show only the current directory to keep the prompt short in narrow panes.
+[directory]
+read_only = " 󰌾"
+style = "bold cyan"
+truncation_length = 1
+
+[git_branch]
+symbol = " "
+
+# Show a tag only when it points directly to the current commit.
+[git_commit]
+only_detached = false
+tag_disabled = false
+tag_symbol = " "
+format = "([$tag]($style) )"
+
+[git_status]
+staged = "[+](bold green)"
+modified = "[!](bold yellow)"
+untracked = "[?](bold cyan)"
+deleted = "[✘](bold red)"
+
+# ==============================================================================
+# Nerd Font Symbols
+# ==============================================================================
+
 [aws]
 symbol = "  "
 
@@ -47,9 +75,6 @@ symbol = " "
 
 [c]
 symbol = " "
-
-[cpp]
-symbol = " "
 
 [cmake]
 symbol = " "
@@ -66,12 +91,6 @@ symbol = " "
 [deno]
 symbol = " "
 
-[directory]
-read_only = " 󰌾"
-style = "bold cyan"
-truncation_length = 1
-truncate_to_repo = true
-
 [docker_context]
 symbol = " "
 
@@ -81,24 +100,14 @@ symbol = " "
 [elm]
 symbol = " "
 
-[fennel]
-symbol = " "
-
-[fossil_branch]
-symbol = " "
-
 [gcloud]
 symbol = "  "
 
-[git_branch]
-symbol = " "
-style = "bold purple"
-
-[git_commit]
-tag_symbol = '  '
-
 [golang]
 symbol = " "
+
+[gradle]
+symbol = " "
 
 [guix_shell]
 symbol = " "
@@ -108,9 +117,6 @@ symbol = " "
 
 [haxe]
 symbol = " "
-
-[hg_branch]
-symbol = " "
 
 [hostname]
 ssh_symbol = " "
@@ -127,9 +133,6 @@ symbol = " "
 [lua]
 symbol = " "
 
-[memory_usage]
-symbol = "󰍛 "
-
 [meson]
 symbol = "󰔷 "
 
@@ -139,58 +142,8 @@ symbol = "󰆥 "
 [nix_shell]
 symbol = " "
 
-[nodejs]
-symbol = " "
-
 [ocaml]
 symbol = " "
-
-[os.symbols]
-Alpaquita = " "
-Alpine = " "
-AlmaLinux = " "
-Amazon = " "
-Android = " "
-Arch = " "
-Artix = " "
-CachyOS = " "
-CentOS = " "
-Debian = " "
-DragonFly = " "
-Emscripten = " "
-EndeavourOS = " "
-Fedora = " "
-FreeBSD = " "
-Garuda = "󰛓 "
-Gentoo = " "
-HardenedBSD = "󰞌 "
-Illumos = "󰈸 "
-Kali = " "
-Linux = " "
-Mabox = " "
-Macos = " "
-Manjaro = " "
-Mariner = " "
-MidnightBSD = " "
-Mint = " "
-NetBSD = " "
-NixOS = " "
-Nobara = " "
-OpenBSD = "󰈺 "
-openSUSE = " "
-OracleLinux = "󰌷 "
-Pop = " "
-Raspbian = " "
-Redhat = " "
-RedHatEnterprise = " "
-RockyLinux = " "
-Redox = "󰀘 "
-Solus = "󰠳 "
-SUSE = " "
-Ubuntu = " "
-Unknown = " "
-Void = " "
-Windows = "󰍲 "
 
 [package]
 symbol = "󰏗 "
@@ -200,9 +153,6 @@ symbol = " "
 
 [php]
 symbol = " "
-
-[pijul_channel]
-symbol = " "
 
 [pixi]
 symbol = "󰏗 "
@@ -227,6 +177,3 @@ symbol = " "
 
 [zig]
 symbol = " "
-
-[gradle]
-symbol = " "
