@@ -26,7 +26,7 @@ return {
   config = function()
     ---@type opencode.Opts
     vim.g.opencode_opts = {
-      -- Manually run OpenCode TUI in a separate tmux panel/window
+      -- Start the OpenCode TUI manually in a separate terminal pane
       server = { start = false },
       events = {
         -- Keep permission requests and edit approval in the OpenCode TUI

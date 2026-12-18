@@ -53,7 +53,7 @@ return {
       desc = "File Explorer",
     },
 
-    -- Open an ad-hoc shell without replacing tmux as the main run environment
+    -- Open a shell in the working directory or at the project root
     {
       "<leader>fT",
       function()
