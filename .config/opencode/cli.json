@@ -7,10 +7,18 @@
   "tabs": {
     "mode": "off"
   },
+  "diffs": {
+    "source": "working",
+    "view": "auto",
+    "wrap": "word",
+    "tree": false
+  },
+  "terminal": {
+    "copy": "manual"
+  },
   "keybinds": {
     "session.half.page.up": "ctrl+u",
     "session.half.page.down": "ctrl+d",
-
     "prompt.clear": "super+backspace"
   },
   "animations": true,
