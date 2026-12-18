@@ -129,10 +129,13 @@ return {
   ft = {
     "javascript",
     "javascriptreact",
+    "json",
+    "jsonc",
     "lua",
     "python",
     "rust",
     "swift",
+    "toml",
     "typescript",
     "typescriptreact",
   },
@@ -195,6 +198,11 @@ return {
           },
         },
       },
+      jsonls = {
+        settings = {
+          json = { validate = { enable = true } },
+        },
+      },
       lua_ls = {
         settings = {
           Lua = {
@@ -234,6 +242,7 @@ return {
         mason = false,
         filetypes = { "swift" },
       },
+      tombi = {},
       vtsls = {
         settings = {
           vtsls = { autoUseWorkspaceTsdk = true },

@@ -83,8 +83,12 @@ nvim
 
 On first launch, lazy.nvim installs plugins and nvim-treesitter installs parsers. Mason installs the following tools as the relevant plugins load:
 
-- **Language servers:** LuaLS, Pyright, Ruff, rust-analyzer, and vtsls
+- **Language servers:** JSON Language Server (JSON/JSONC), LuaLS, Pyright, Ruff,
+  rust-analyzer, Tombi (TOML), and vtsls
 - **Formatters:** Prettier, shfmt, StyLua, and SwiftFormat
 - **Linters:** ShellCheck and SwiftLint
+
+Homebrew provides the Tree-sitter CLI. If Mason already has `tree-sitter-cli`
+installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
