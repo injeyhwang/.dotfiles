@@ -98,7 +98,7 @@ return {
         end,
       },
 
-      -- Show Git and diagnostics on the left, file details on the right.
+      -- Keep the filename visible when a narrow pane leaves little space.
       sections = {
         lualine_a = {
           {
@@ -108,9 +108,11 @@ return {
         },
         lualine_b = {},
         lualine_c = {
+          { "filename", cond = conditions.buffer_not_empty },
           {
             "branch",
             icon = "",
+            cond = conditions.screen_width(65),
             color = function()
               return { fg = colors.fg, bg = colors.bg, gui = "bold" }
             end,
@@ -147,14 +149,15 @@ return {
             "location",
             cond = conditions.buffer_not_empty,
           },
-          "progress",
-          "encoding",
+          { "progress", cond = conditions.screen_width(65) },
+          { "encoding", cond = conditions.screen_width(110) },
           {
             "fileformat",
             fmt = string.lower,
             icons_enabled = false,
+            cond = conditions.screen_width(110),
           },
-          "filetype",
+          { "filetype", cond = conditions.screen_width(80) },
         },
         lualine_y = {},
         lualine_z = {},
