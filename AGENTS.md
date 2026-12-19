@@ -47,7 +47,14 @@ Respect the existing ownership of dependencies.
 ## Configuration Conventions
 
 - Match the existing style of surrounding files.
-- Preserve 80-column ASCII art headers and section dividers.
+- Use ASCII art banners for primary configuration files and standalone scripts.
+  Keep the shebang on the first line of executable scripts.
+- Use section dividers where helpful in modules and supporting configuration.
+- Keep comments in small utility files short and descriptive.
+- Leave generated files and strict JSON free of decorative comments.
+- Use standard Markdown headings in documentation.
+- Make every banner line and section divider exactly 80 columns wide,
+  including the comment prefix.
 - Wrap comments at 80 columns.
 - Use concise comments that explain intent and non-obvious decisions.
 - Prefer descriptive names and explicit configuration.

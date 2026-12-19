@@ -1,7 +1,23 @@
 #!/bin/sh
+
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                            ║
+# ║                   ██████╗██╗  ██╗███████╗ ██████╗██╗  ██╗                  ║
+# ║                  ██╔════╝██║  ██║██╔════╝██╔════╝██║ ██╔╝                  ║
+# ║                  ██║     ███████║█████╗  ██║     █████╔╝                   ║
+# ║                  ██║     ██╔══██║██╔══╝  ██║     ██╔═██╗                   ║
+# ║                  ╚██████╗██║  ██║███████╗╚██████╗██║  ██╗                  ║
+# ║                   ╚═════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝                  ║
+# ║                                                                            ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
+
 # Check the dotfiles without installing packages or changing symlinks.
 set -eu
 cd "$(dirname "$0")"
+
+# ==============================================================================
+# Core Checks
+# ==============================================================================
 
 echo "Checking Zsh and Git..."
 zsh -n .zprofile
@@ -15,12 +31,20 @@ stow -nv .
 # Look for Neovim's tools even when running outside the editor.
 PATH="$PATH:${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin"
 
+# ==============================================================================
+# macOS
+# ==============================================================================
+
 if [ "$(uname -s)" = Darwin ]; then
   PATH="$PATH:/Applications/Ghostty.app/Contents/MacOS"
   echo "Checking the Brewfile (using Apple Git)..."
   HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_BUNDLE_BREW_SKIP=git \
     brew bundle check --no-upgrade
 fi
+
+# ==============================================================================
+# Optional Tools
+# ==============================================================================
 
 # Keep verbose reports out of the way unless a check fails.
 optional() {
