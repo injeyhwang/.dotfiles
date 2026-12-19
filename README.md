@@ -2,23 +2,14 @@
 
 My macOS dotfiles for an easy-peasy-lemon-squeezy setup with Tokyo Night!
 
-I use [Rex](https://www.superlogical.com/rex) as my terminal and multiplexer and keep Ghostty around as a fallback. Ghostty and bat follow macOS appearance, and Neovim switches between Tokyo Night and Tokyo Night Day when the terminal reports an appearance change.
+I use [Rex](https://www.superlogical.com/rex) for terminal panes and tabs, with
+Ghostty as a fallback. I edit in Neovim, preview Markdown with
+[mddog](https://mddog.dev/), and start OpenCode manually in a separate Rex pane.
 
 ## Requirements
 
-On macOS 15 or later, install [Homebrew](https://brew.sh/), then grab the tools I use:
-
-```bash
-brew install bat eza fd fzf git mise neovim ripgrep starship stow tree-sitter-cli zoxide
-brew install anomalyco/tap/opencode-v2
-brew install --cask rex-app
-```
-
-Optional: install Ghostty as a fallback. It includes JetBrains Mono.
-
-```bash
-brew install --cask ghostty
-```
+Start with macOS 15 or later, the Xcode Command Line Tools, and
+[Homebrew](https://brew.sh/). The [Brewfile](Brewfile) lists the dependencies.
 
 ## Configurations
 
@@ -26,11 +17,13 @@ brew install --cask ghostty
 | --- | --- |
 | bat | `~/.config/bat/config` and `~/.config/bat/themes/` |
 | Ghostty | `~/.config/ghostty/config` |
+| mddog | `~/.config/mddog/config.toml` and `~/.config/mddog/themes/` |
 | mise | `~/.config/mise/config.toml` |
 | Neovim | `~/.config/nvim/` |
 | OpenCode | `~/.config/opencode/` |
+| Rex | `~/.config/rex/init.lua` |
 | Starship | `~/.config/starship.toml` |
-| Zsh | `~/.zshrc` |
+| Zsh | `~/.zprofile` (login environment) and `~/.zshrc` (interactive shell) |
 
 ## The setup
 
@@ -41,7 +34,21 @@ git clone https://github.com/injeyhwang/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
-### 2. Install Zinit
+### 2. Install the tools
+
+```bash
+brew bundle install --no-upgrade
+brew bundle check --no-upgrade
+```
+
+The Brewfile keeps an existing DMG installation of Rex in `/Applications` or
+`~/Applications`. On a new Mac it installs `rex-app`. Ghostty is optional:
+`brew install --cask ghostty`.
+
+To keep Apple's Git, prefix both bundle commands with
+`HOMEBREW_BUNDLE_BREW_SKIP=git`.
+
+### 3. Install Zinit
 
 Zsh loads [Zinit](https://github.com/zdharma-continuum/zinit) for autosuggestions, completions, syntax highlighting, and fzf-tab. Skip this step if it's already installed at this path.
 
@@ -49,7 +56,7 @@ Zsh loads [Zinit](https://github.com/zdharma-continuum/zinit) for autosuggestion
 git clone https://github.com/zdharma-continuum/zinit.git "${XDG_DATA_HOME:-$HOME/.local/share}/zinit"
 ```
 
-### 3. Symlink the dotfiles
+### 4. Symlink the dotfiles
 
 From `~/.dotfiles`, preview the changes first. The repo's [`.stowrc`](.stowrc) sets `--no-folding` so Stow creates directories and symlinks individual files.
 
@@ -63,9 +70,11 @@ If Stow reports conflicts, back up the existing files and move them out of the w
 stow .
 ```
 
-### 4. Install runtimes and build the bat theme cache
+### 5. Set up the shell, runtimes, and themes
 
-Open a new Zsh session to load `~/.zshrc`, then run:
+Open a new login shell (`exec zsh -l`). Rex also reads `~/.zprofile` when
+launching commands in panes, so they can find Homebrew tools and `$EDITOR`
+without loading interactive plugins. Then run:
 
 ```bash
 mise install
@@ -75,7 +84,25 @@ bat --list-themes | grep tokyonight
 
 mise installs the Node.js, Python, and Rust versions in [config.toml](.config/mise/config.toml). You should see both `tokyonight_night` and `tokyonight_day` in bat's theme list. Theme switching also works in pipelines and fzf previews.
 
-### 5. Start Neovim
+### 6. Configure Rex
+
+In Rex, set **Interface → Appearance → Color scheme** to **Auto**. I use
+JetBrainsMono Nerd Font at 15 pt and two custom palettes: `TokyoNight Day`
+for light mode and `TokyoNight` for dark mode. Rex stores those settings in
+the app. On a new Mac, import or recreate the palettes under **Themes**.
+Ghostty and bat follow macOS appearance. Neovim and mddog follow the terminal.
+
+Run these commands in Rex after changing `~/.config/rex/init.lua`:
+
+```bash
+rex config check
+rex config reload
+```
+
+The config forwards `Cmd+Backspace` to applications and allows Rex to reopen
+mddog previews of files under your home directory after a server restart.
+
+### 7. Start Neovim
 
 ```bash
 nvim
@@ -92,3 +119,14 @@ Homebrew provides the Tree-sitter CLI. If Mason already has `tree-sitter-cli`
 installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
+
+## Preview Markdown
+
+Open a saved Markdown file in Neovim inside Rex. Press `Space m p` in normal
+mode or run `:Mddog` to open a preview on the right. Focus stays in Neovim.
+Each save refreshes the preview. Each invocation opens a new pane, so press
+`q` in the preview when you're done.
+
+From a shell in Rex or Ghostty, run `mdd README.md` or use `mdd` to browse
+Markdown files. The Tokyo Night themes use GitHub's layout with a maximum
+page width of 80 terminal cells. Press `r` to reload theme changes.
