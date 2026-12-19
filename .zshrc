@@ -10,21 +10,12 @@
 # ╚════════════════════════════════════════════════════════════════════════════╝
 
 # ==============================================================================
-# Environment & PATH
+# Environment
 # ==============================================================================
 
-# Keep command and completion paths unique as Homebrew and plugins add entries.
-typeset -U path PATH fpath FPATH
-
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-fi
-path=("$HOME/.local/bin" $path)
-
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR=vim
-else
-  export EDITOR=nvim
+# Interactive non-login shells skip .zprofile, including `exec zsh`.
+if [[ ! -o login && -r ${ZDOTDIR:-$HOME}/.zprofile ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprofile"
 fi
 
 # ==============================================================================
