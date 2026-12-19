@@ -87,7 +87,7 @@ Respect the existing ownership of dependencies.
 - OpenCode is launched manually in a separate Rex pane.
 - Keep OpenCode permission requests and edit approvals in its TUI.
 - Use mddog for Markdown previews and bat for text previews.
-- Use xplr for terminal file exploration.
+- Prefer Zsh, zoxide, and fzf for directory navigation.
 - Preserve confirmation prompts for destructive file operations.
 
 ## Stow

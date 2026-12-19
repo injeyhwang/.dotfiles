@@ -24,7 +24,6 @@ Start with macOS 15 or later, the Xcode Command Line Tools, and
 | OpenCode | `~/.config/opencode/` |
 | Rex | `~/.config/rex/init.lua` |
 | Starship | `~/.config/starship.toml` |
-| xplr | `~/.config/xplr/init.lua` |
 | Zsh | `~/.zprofile` (login environment) and `~/.zshrc` (interactive shell) |
 
 ## The setup
@@ -126,6 +125,8 @@ The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install
 
 | Key or command | Action |
 | --- | --- |
+| `cd <name>` | Enter a directory or jump to a frequent match with zoxide |
+| `..` / `...` / `....` | Move up one, two, or three directories |
 | `Ctrl+T` | Preview files with bat and insert paths into the command line |
 | `Alt+C` or `Esc` then `c` | Preview a directory tree with eza and enter it |
 | `Ctrl+R` | Search command history |
@@ -162,31 +163,6 @@ git add -p                       # Stage individual hunks
 git diff | delta --side-by-side  # Compare in a wide pane
 git --no-pager diff              # Bypass delta for this command
 ```
-
-## Browse files with xplr
-
-Run `x` in Zsh to explore the current directory, or `x ~/.dotfiles` to start
-elsewhere. Use `l` to enter a directory, then press `Enter` to change the
-shell to the directory you're viewing. Press `q` to leave the shell where it
-started. The original `xplr` command still prints the result on `Enter`.
-
-| Key | Action |
-| --- | --- |
-| `h` / `j` / `k` / `l` | Parent directory, down, up, enter directory |
-| `Ctrl+D` / `Ctrl+U` | Move half a page down or up |
-| `gg` / `G` | Jump to the first or last entry |
-| `/` / `.` | Search the directory or toggle hidden files |
-| `e` | Open the focused path in `$EDITOR` |
-| `p` | Preview Markdown with mddog or other files with bat; `q` returns |
-| `y` | Copy the focused absolute path to the macOS clipboard |
-| `Space` / `u` | Toggle selection or clear all selections |
-| `D` | Duplicate under a new name |
-| `dd` | Review the paths and press `y` to move them to macOS Trash |
-| `Ctrl+W 1` / `Ctrl+W 4` | Show or hide the help and selection panels |
-| `?` | Show all keybindings |
-
-Selections persist across directories. With nothing selected, `dd` acts on
-the focused entry. Pressing `Enter` at the Trash prompt cancels.
 
 ## Preview Markdown
 
