@@ -131,12 +131,13 @@ alias oc='opencode'
 alias -s txt="$EDITOR"
 alias reload='exec zsh'
 
-# macOS shortcuts
-alias finder='open .'
-alias cwd='print -rn -- "$PWD" | pbcopy'
-alias ports='lsof -nP -iTCP -sTCP:LISTEN'
-alias awake='caffeinate -i'
+if [[ $OSTYPE == darwin* ]]; then
+  alias finder='open .'
+  alias cwd='print -rn -- "$PWD" | pbcopy'
+  alias awake='caffeinate -i'
+fi
 
+(( $+commands[lsof] )) && alias ports='lsof -nP -iTCP -sTCP:LISTEN'
 (( $+commands[bat] )) && alias cat='bat'
 
 # Keep colors and icons out of pipelines.

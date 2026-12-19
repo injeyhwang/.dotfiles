@@ -15,7 +15,7 @@ Read README.md for installation instructions and existing workflows.
 - Avoid premature abstractions and unnecessary configuration.
 - Check installed versions and official documentation before introducing
   configuration options.
-- This is a personal macOS setup. Cross-platform compatibility is unnecessary.
+- Target macOS today. Keep shared scripts portable for future Linux use.
 
 ## Environment
 
