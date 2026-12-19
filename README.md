@@ -43,9 +43,9 @@ brew bundle install --no-upgrade
 brew bundle check --no-upgrade
 ```
 
-The Brewfile installs Ghostty as a fallback terminal, the 1Password CLI
-(`op`), and Mole (`mo`). It preserves DMG installs of Rex in `/Applications`
-or `~/Applications`. On a new Mac it installs `rex-app`.
+The Brewfile installs JetBrainsMono Nerd Font, Ghostty as a fallback terminal,
+the 1Password CLI (`op`), and Mole (`mo`). It preserves DMG installs of Rex
+in `/Applications` or `~/Applications`. On a new Mac it installs `rex-app`.
 
 To keep Apple's Git, prefix both bundle commands with
 `HOMEBREW_BUNDLE_BREW_SKIP=git`.

@@ -17,7 +17,7 @@ cursor-style = block
 cursor-style-blink = true
 mouse-hide-while-typing = true
 
-font-family = JetBrains Mono
+font-family = JetBrainsMono Nerd Font
 font-size = 15
 
 # Follow macOS appearance with Tokyo Night and Tokyo Night Day.

@@ -36,6 +36,7 @@ cask "1password-cli"
 # Terminals
 # ==============================================================================
 
+cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
 
 # Leave existing DMG installations under Rex's own updater.
