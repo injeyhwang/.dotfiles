@@ -22,7 +22,7 @@ Read README.md for installation instructions and existing workflows.
 - macOS 15 or later, primarily Apple Silicon.
 - Zsh is the default shell.
 - Rex is the primary terminal and multiplexer.
-- Ghostty is an optional fallback terminal.
+- The Brewfile installs Ghostty as the fallback terminal.
 - Neovim is the primary editor.
 - JetBrainsMono Nerd Font is the preferred terminal font.
 
