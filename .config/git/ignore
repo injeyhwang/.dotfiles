@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Vim swap files and editor backups
+*.swp
+*.swo
+*~
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate

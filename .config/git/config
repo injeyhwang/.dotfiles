@@ -1,0 +1,43 @@
+# ╔════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                            ║
+# ║                            ██████╗ ██╗████████╗                            ║
+# ║                           ██╔════╝ ██║╚══██╔══╝                            ║
+# ║                           ██║  ███╗██║   ██║                               ║
+# ║                           ██║   ██║██║   ██║                               ║
+# ║                           ╚██████╔╝██║   ██║                               ║
+# ║                            ╚═════╝ ╚═╝   ╚═╝                               ║
+# ║                                                                            ║
+# ╚════════════════════════════════════════════════════════════════════════════╝
+
+# ==============================================================================
+# Branches & History
+# ==============================================================================
+
+# Git reads ~/.gitconfig afterward. Keep identity and signing settings there.
+[fetch]
+  prune = true
+
+[push]
+  autoSetupRemote = true
+
+# Resolve divergent branches explicitly with merge or rebase.
+[pull]
+  ff = only
+
+[rebase]
+  autoSquash = true
+
+[merge]
+  conflictStyle = zdiff3
+
+# Reuse recorded resolutions and leave them unstaged for review.
+[rerere]
+  enabled = true
+
+# ==============================================================================
+# Diffs
+# ==============================================================================
+
+[diff]
+  algorithm = histogram
+  colorMoved = default

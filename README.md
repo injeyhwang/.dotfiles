@@ -17,6 +17,7 @@ Start with macOS 15 or later, the Xcode Command Line Tools, and
 | --- | --- |
 | bat | `~/.config/bat/config` and `~/.config/bat/themes/` |
 | Ghostty | `~/.config/ghostty/config` |
+| Git | `~/.config/git/config` and `~/.config/git/ignore` |
 | mddog | `~/.config/mddog/config.toml` and `~/.config/mddog/themes/` |
 | mise | `~/.config/mise/config.toml` |
 | Neovim | `~/.config/nvim/` |
@@ -120,6 +121,17 @@ Homebrew provides the Tree-sitter CLI. If Mason already has `tree-sitter-cli`
 installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
+
+## Git
+
+Git reads `~/.config/git/config` before `~/.gitconfig`. Keep your name, email,
+and signing settings in `~/.gitconfig`. The global ignore file covers macOS,
+Vim, and Xcode. Keep project rules in `.gitignore`.
+
+Fetching prunes stale remote-tracking branches. The first `git push` on a new
+branch sets its upstream. `git pull` only fast-forwards; if the branches
+diverge, choose `git merge` or `git rebase` explicitly. Git remembers conflict
+resolutions for review and groups fixup commits during interactive rebases.
 
 ## Browse files with xplr
 
