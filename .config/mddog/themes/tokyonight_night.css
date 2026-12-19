@@ -1,0 +1,38 @@
+/* Tokyo Night */
+:root {
+  --mddog-base: github-dark;
+  --mddog-font-code: "JetBrains Mono", "JetBrainsMono NF", ui-monospace, Menlo;
+
+  /* Terminal */
+  --mddog-bg: #1a1b26;
+  --mddog-fg: #c0caf5;
+  --mddog-fg-muted: #a9b1d6;
+  --mddog-fg-bright: #c0caf5;
+  --mddog-selection-bg: #283457;
+  --mddog-bar-bg: #16161e;
+  --mddog-border: #394b70;
+  --mddog-skeleton: #292e42;
+
+  /* Markdown */
+  --mddog-text: #c0caf5;
+  --mddog-text-muted: #a9b1d6;
+  --mddog-heading: #7aa2f7;
+  --mddog-link: #7dcfff;
+  --mddog-accent: #2ac3de;
+  --mddog-code-bg: #292e42;
+  --mddog-code-fg: #bb9af7;
+  --mddog-pre-bg: #16161e;
+  --mddog-alt-bg: #202234;
+  --mddog-rule: #394b70;
+  --mddog-text-selection: #283457;
+  --mddog-button-bg: #292e42;
+
+  /* Code */
+  --mddog-pl-comment: #8893bc;
+  --mddog-pl-keyword: #bb9af7;
+  --mddog-pl-string: #9ece6a;
+  --mddog-pl-constant: #ff9e64;
+  --mddog-pl-entity: #7aa2f7;
+  --mddog-pl-variable: #7dcfff;
+  --mddog-pl-tag: #7dcfff;
+}
