@@ -35,9 +35,51 @@
   enabled = true
 
 # ==============================================================================
-# Diffs
+# Diffs & Paging
 # ==============================================================================
 
 [diff]
   algorithm = histogram
   colorMoved = default
+
+[core]
+  pager = delta
+
+# Preserve Git's patch structure when staging individual hunks.
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  line-numbers = true
+  keep-plus-minus-markers = true
+  minus-empty-line-marker-style = minus-style
+  plus-empty-line-marker-style = plus-style
+  file-style = bold blue
+  hunk-header-decoration-style = none
+
+# ==============================================================================
+# Tokyo Night
+# ==============================================================================
+
+# Delta queries the terminal background and loads syntax themes from bat.
+# Diff backgrounds follow folke/tokyonight.nvim's extras/delta palettes.
+[delta "dark"]
+  syntax-theme = tokyonight_night
+  minus-style = "syntax #4a272f"
+  minus-emph-style = "syntax #713137"
+  plus-style = "syntax #243e4a"
+  plus-emph-style = "syntax #2c5a66"
+  line-numbers-minus-style = "#f7768e"
+  line-numbers-plus-style = "#9ece6a"
+  line-numbers-zero-style = "#8893bc"
+
+[delta "light"]
+  syntax-theme = tokyonight_day
+  minus-style = "syntax #dababe"
+  minus-emph-style = "syntax #d59a9d"
+  plus-style = "syntax #b7ced5"
+  plus-emph-style = "syntax #95bec7"
+  line-numbers-minus-style = "#b51c4b"
+  line-numbers-plus-style = "#446124"
+  line-numbers-zero-style = "#52649b"

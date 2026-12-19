@@ -17,7 +17,7 @@ Start with macOS 15 or later, the Xcode Command Line Tools, and
 | --- | --- |
 | bat | `~/.config/bat/config` and `~/.config/bat/themes/` |
 | Ghostty | `~/.config/ghostty/config` |
-| Git | `~/.config/git/config` and `~/.config/git/ignore` |
+| Git and delta | `~/.config/git/config` and `~/.config/git/ignore` |
 | mddog | `~/.config/mddog/config.toml` and `~/.config/mddog/themes/` |
 | mise | `~/.config/mise/config.toml` |
 | Neovim | `~/.config/nvim/` |
@@ -122,7 +122,7 @@ installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
 
-## Git
+## Git and delta
 
 Git reads `~/.config/git/config` before `~/.gitconfig`. Keep your name, email,
 and signing settings in `~/.gitconfig`. The global ignore file covers macOS,
@@ -132,6 +132,19 @@ Fetching prunes stale remote-tracking branches. The first `git push` on a new
 branch sets its upstream. `git pull` only fast-forwards; if the branches
 diverge, choose `git merge` or `git rebase` explicitly. Git remembers conflict
 resolutions for review and groups fixup commits during interactive rebases.
+
+[Delta](https://dandavison.github.io/delta/) uses the terminal background to
+choose a Tokyo Night theme from bat's cache. Run `bat cache --build` after
+changing those themes. Diffs use a single column to fit narrow Rex panes.
+Press `n` / `N` to jump between diff sections and `q` to exit the pager.
+
+```bash
+git diff                         # Review unstaged changes
+git diff --staged                # Review staged changes
+git add -p                       # Stage individual hunks
+git diff | delta --side-by-side  # Compare in a wide pane
+git --no-pager diff              # Bypass delta for this command
+```
 
 ## Browse files with xplr
 
