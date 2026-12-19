@@ -140,6 +140,18 @@ md() {
   mkdir -p -- "$1" && builtin cd -- "$1"
 }
 
+# Enter accepts the directory open in xplr. Quitting leaves the shell in place.
+if (( $+commands[xplr] )); then
+  x() {
+    local dir
+    dir=$(command xplr --print-pwd-as-result --write0 -- "${1:-.}") || return
+    dir=${dir%$'\0'}
+    if [[ -n $dir && $dir != "$PWD" ]]; then
+      builtin cd -- "$dir"
+    fi
+  }
+fi
+
 # ==============================================================================
 # Shell Integrations
 # ==============================================================================

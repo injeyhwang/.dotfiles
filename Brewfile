@@ -25,6 +25,7 @@ brew "ripgrep"
 brew "starship"
 brew "stow"
 brew "tree-sitter-cli"
+brew "xplr"
 brew "zoxide"
 brew "anomalyco/tap/opencode-v2"
 
