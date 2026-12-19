@@ -60,6 +60,19 @@ if (( $+commands[fd] )); then
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 fi
 
+# Stack previews above results in narrow panes. Leave history search alone.
+fzf_preview_opts="--preview-window='right,55%,<50(up,50%)' \
+--bind=ctrl-/:toggle-preview"
+if (( $+commands[bat] )); then
+  export FZF_CTRL_T_OPTS="$fzf_preview_opts \
+--preview 'bat --color=always --paging=never --line-range=:500 -- {}'"
+fi
+if (( $+commands[eza] )); then
+  export FZF_ALT_C_OPTS="$fzf_preview_opts \
+--preview 'eza -aTL2 --git-ignore -I .git --color=always --icons=always -- {}'"
+fi
+unset fzf_preview_opts
+
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:complete:*' fzf-preview '
@@ -118,6 +131,12 @@ alias oc='opencode'
 alias -s txt="$EDITOR"
 alias reload='exec zsh'
 
+# macOS shortcuts
+alias finder='open .'
+alias cwd='print -rn -- "$PWD" | pbcopy'
+alias ports='lsof -nP -iTCP -sTCP:LISTEN'
+alias awake='caffeinate -i'
+
 (( $+commands[bat] )) && alias cat='bat'
 
 # Keep colors and icons out of pipelines.
@@ -139,6 +158,16 @@ alias lla='ll -a'
 md() {
   mkdir -p -- "$1" && builtin cd -- "$1"
 }
+
+# Reuse the Ctrl+T preview and open the selected file in the current pane.
+if (( $+commands[fzf] )); then
+  vf() {
+    local file
+    file=$(FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $FZF_CTRL_T_OPTS" \
+      fzf --scheme=path --no-multi) || return
+    "$EDITOR" -- "$file"
+  }
+fi
 
 # Enter accepts the directory open in xplr. Quitting leaves the shell in place.
 if (( $+commands[xplr] )); then

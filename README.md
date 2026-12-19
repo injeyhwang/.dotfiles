@@ -122,6 +122,23 @@ installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
 
+## Zsh shortcuts
+
+| Key or command | Action |
+| --- | --- |
+| `Ctrl+T` | Preview files with bat and insert paths into the command line |
+| `Alt+C` or `Esc` then `c` | Preview a directory tree with eza and enter it |
+| `Ctrl+R` | Search command history |
+| `vf` | Pick a file with fzf and open it in `$EDITOR` |
+| `finder` | Open the current directory in Finder |
+| `cwd` | Copy the current directory path without a trailing newline |
+| `ports` | List listening TCP ports and the processes using them |
+| `awake <command>` | Prevent idle sleep while a command runs |
+
+`Ctrl+T` and `vf` use fd to find files, including dotfiles. Press `Tab` in
+`Ctrl+T` to select multiple paths. In the file and directory pickers, press
+`Ctrl+/` to toggle the preview. It moves above the results in narrow panes.
+
 ## Git and delta
 
 Git reads `~/.config/git/config` before `~/.gitconfig`. Keep your name, email,
