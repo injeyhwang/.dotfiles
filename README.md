@@ -121,6 +121,14 @@ installed, run `:MasonUninstall tree-sitter-cli` to use the Homebrew version.
 
 The Rust toolchain provides `rustfmt` and Clippy. For Swift development, install Xcode or a Swift toolchain that includes `sourcekit-lsp`.
 
+## Check the setup
+
+Run `./check.sh` to check Zsh syntax, Git configuration, whitespace, and Stow
+conflicts. On macOS it also checks the Brewfile, allowing for Apple's Git.
+It runs StyLua, Tombi, Rex, and Ghostty checks when available and reports
+skipped tools. It stops at the first failure without installing or linking
+anything.
+
 ## Zsh shortcuts
 
 | Key or command | Action |

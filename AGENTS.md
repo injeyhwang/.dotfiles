@@ -100,14 +100,8 @@ Respect the existing ownership of dependencies.
 
 ## Validation
 
-Run checks relevant to the files being changed.
-
-- Zsh: `zsh -n .zshrc` and `zsh -n .zprofile`
-- Lua: `stylua --check --config-path .config/nvim/stylua.toml <paths>`
-- Rex: `rex config check`
-- Homebrew: `HOMEBREW_BUNDLE_BREW_SKIP=git brew bundle check --no-upgrade`
-- Stow: `stow -nv .`
-- Git: `git diff --check`
+Run `./check.sh` from the repository root. Review any skipped checks and
+pending Stow changes.
 
 Verify behavior when syntax checks alone are insufficient.
 Report any checks that could not be completed.

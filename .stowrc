@@ -4,3 +4,4 @@
 --ignore=^[.]stowrc
 --ignore=^Brewfile$
 --ignore=^AGENTS[.]md$
+--ignore=^check[.]sh$
